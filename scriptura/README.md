@@ -25,15 +25,27 @@ python3 -m http.server 8000
   (Wet (Thora), Historisch, Poëtisch & Wijsheid, Profeten, Evangeliën,
   Handelingen & Brieven, Openbaring, Apocriefen) en 75 boeken met meta
   "N Hfdst. — ~x,x Rollen" + leesvoortgang.
-- Bibliotheek-weergave: boekkaart ("BOEK I — Genesis (Bereshit)"), paneel
-  **ACTIEVE HANDSCHRIFTROL** met voortgangsbalk ("Actieve Sectie — 24% Gelezen"
-  bij de startsituatie, zoals in het Figma-scherm), huidige hoofdstuk
-  ("Hoofdstuk 12: De rooping van Abram"), **KIES HOOFDSTUKROL**-grid
-  (1–50, 5 kolommen; states: voltooid = brons met ✓, huidig = goud kader,
-  legenda "Voltooid » Huidig") en kaart **LAATSTE INSCHRIJVING**
-  ("Genesis 12:1-18") met knop "HERHAAL >".
+- Bibliotheek-weergave "Het Heilig Scriptorium" (1-op-1 het Figma-scherm):
+  hero-kop met intro ("Breng uw heilige teksten tot leven op handgemaakte
+  antieke perkamentrollen bij warm kaarslicht."), paneel **HANDSCHRIFT
+  INSCHRIJFKAMER — Nieuwe Schrift Inschrijven** met format-chips (PDF Codex,
+  EPUB Boek, Platte Tekst TXT, USFM Bijbel), knop "BLADER IN
+  APPARAATHANDSCHRIFTEN" (demo-melding: inschrijven niet actief), link "Of
+  schrijf direct eigen tekst op perkament", **HISTORISCHE
+  SCHRIJVERSVOORINSTELLINGEN** (Statenvertaling 1637, Leuvense Bijbel 1548,
+  Septuaginta (LXX)), drie rollen-kaarten ("THORA CODEX — ROL I / Het Boek
+  Genesis (Bereshit) — 38% Ontrold — Hervat lezen", "Het Evangelie volgens
+  Johannes — 72% Ontrold", "De Psalmen van David — 15% Ontrold") met
+  direct-doorknoppen naar de juiste rollen, **SCHRIJVERSWAAKZAAMHEID** met
+  statistieken (24 Hoofdstukken Ingeschreven / 18u Meditatietijd /
+  14 Dagen Waakstreak) en slotmotto Psalm 119:105.
+- Boek-weergave (via sidebar of Index): boekkaart ("BOEK I — Genesis
+  (Bereshit)"), paneel **ACTIEVE HANDSCHRIFTROL** met voortgangsbalk,
+  **KIES HOOFDSTUKROL**-grid (1–50, 5 kolommen; states: voltooid = brons
+  met ✓, huidig = goud kader, legenda "Voltooid » Huidig") en kaart
+  **LAATSTE INSCHRIJVING** met knop "HERHAAL >".
 - Rol-weergave: hoofdstuktekst als perkamentrol met versnummers, voor/volgende
-  hoofdstuk, "Markeer als gelesen" (werkt progressie + laatste inschrijving bij).
+  hoofdstuk, "Markeer als gelezen" (werkt progressie + laatste inschrijving bij).
 - Index-weergave: alle rollen in één overzicht.
 - Audio-weergave: leest de actieve sectie voor via de browser-stem (nl-NL).
 - Onderbalk: Bibliotheek | Rol | Index | Audio.
@@ -53,5 +65,5 @@ Psalm 23 en Johannes 3. Hoofdstukken zonder tekst tonen de lege state
 
 - `index.html` — shell
 - `styles.css` — kaarslicht-thema
-- `data.js` — canonus/boeken/hoofdstuk titels/tekst/startsituatie
+- `data.js` — canonus/boeken/hoofdstuk titels/tekst/scriptorium-content
 - `app.js` — rendering, state, interacties

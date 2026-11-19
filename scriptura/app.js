@@ -149,7 +149,7 @@ function renderSidebar() {
   sb.querySelectorAll("[data-book]").forEach((btn) => {
     btn.addEventListener("click", () => {
       state.bookId = btn.dataset.book;
-      state.view = "bibliotheek";
+      state.view = "boek";
       saveState();
       render();
     });
@@ -161,11 +161,75 @@ function renderMain() {
   if (state.view === "rol") main.innerHTML = readerView();
   else if (state.view === "index") main.innerHTML = indexView();
   else if (state.view === "audio") main.innerHTML = audioView();
-  else main.innerHTML = libraryView();
+  else if (state.view === "boek") main.innerHTML = bookPanelView();
+  else main.innerHTML = scriptoriumView();
   bindMain();
 }
 
-function libraryView() {
+function scriptoriumView() {
+  let html = '<div class="scriptorium">';
+  html += '<section class="scr-hero">';
+  html += '<h1 class="scr-hero__title">Het Heilig Scriptorium</h1>';
+  html += '<p class="scr-hero__text">Breng uw heilige teksten tot leven op handgemaakte antieke perkamentrollen bij warm kaarslicht.</p>';
+  html += "</section>";
+
+  html += '<section class="panel inscribe-panel">';
+  html += '<div class="panel-kicker">Handschrift Inschrijfkamer</div>';
+  html += "<h2>Nieuwe Schrift Inschrijven</h2>";
+  html += '<p class="panel-text">Upload gewijde bestanden of codex-transcripten om te ontvouwen tot een doorlopende historische rol.</p>';
+  html += '<div class="format-chips">';
+  for (const f of INSCRIBE_FORMATS) {
+    html += '<button class="format-chip" type="button">' + esc(f.label) + "</button>";
+  }
+  html += "</div>";
+  html += '<div class="dropzone">';
+  html += '<button class="btn" id="browseFiles" type="button">Blader in apparaathandschriften</button>';
+  html += '<div class="dropzone__hint">of sleep een codex-perkamentbestand hierheen</div>';
+  html += '<div class="dropzone__note" id="inscribeNote" hidden>In deze demo is inschrijven niet actief — kies een rol hieronder of via de index.</div>';
+  html += "</div>";
+  html += '<a class="scr-link" href="#" id="writeOwn">Of schrijf direct eigen tekst op perkament →</a>';
+  html += "</section>";
+
+  html += '<section class="panel">';
+  html += '<div class="panel-kicker">Historische Schrijversvoorinstellingen</div>';
+  html += '<div class="presets-grid">';
+  for (const p of SCRIBE_PRESETS) {
+    html += '<button class="preset-card" type="button">';
+    html += '<span class="preset-card__title">' + esc(p.title) + "</span>";
+    html += '<span class="preset-card__tag">' + esc(p.tag) + "</span>";
+    html += "</button>";
+  }
+  html += "</div></section>";
+
+  for (const s of READING_SCROLLS) {
+    html += '<article class="scroll-card">';
+    html += '<div class="scroll-card__head">';
+    if (s.kicker) html += '<span class="scroll-card__kicker">' + esc(s.kicker) + "</span>";
+    html += '<span class="scroll-card__time">' + esc(s.time) + "</span></div>";
+    html += '<h2 class="scroll-card__title">' + esc(s.title) + "</h2>";
+    html += '<div class="scroll-card__meta">' + esc(s.meta) + "</div>";
+    html += '<div class="scroll-card__quote">' + esc(s.quote) + "</div>";
+    html += '<div class="progress-row"><span class="progress-label">' + s.pct + "% Ontrold</span>";
+    html += '<span class="scroll-card__track"><span class="scroll-card__fill" style="width:' + s.pct + '%"></span></span></div>';
+    if (s.meta2) html += '<div class="scroll-card__meta2">' + esc(s.meta2) + "</div>";
+    html += '<button class="btn scroll-card__cta" data-scroll-book="' + s.id + '" data-scroll-chapter="' + s.chapter + '" type="button">' + esc(s.cta) + " &gt;</button>";
+    html += "</article>";
+  }
+
+  html += '<section class="panel stats-panel">';
+  html += '<div class="grid-head"><h2 style="margin:0">Schrijverswaakzaamheid</h2><span class="legend">' + esc(SCRIBE_STATS.sub) + "</span></div>";
+  html += '<div class="stats-grid">';
+  for (const it of SCRIBE_STATS.items) {
+    html += '<div class="stat"><span class="stat__value">' + esc(it.value) + '</span><span class="stat__label">' + esc(it.label) + "</span></div>";
+  }
+  html += "</div></section>";
+
+  html += '<blockquote class="verse-quote"><p>' + esc(SCRIBE_MOTTO.text) + "</p><cite>" + esc(SCRIBE_MOTTO.ref) + "</cite></blockquote>";
+  html += "</div>";
+  return html;
+}
+
+function bookPanelView() {
   const book = bookById(state.bookId);
   const cur = currentChapter(book.id);
   const pct = progressPct(book);
@@ -216,7 +280,7 @@ function readerView() {
       html += "<p><span class=\"v\">" + (i + 1) + "</span>" + esc(v) + "</p>";
     });
   } else {
-    html += '<div class="empty-state">Deze sectie is nog niet ingeschreven in deze rol.<br><button class="btn ghost" id="backToGrid" type="button">Terug naar hoofdstukkenuze</button></div>';
+    html += '<div class="empty-state">Deze sectie is nog niet ingeschreven in deze rol.<br><button class="btn ghost" id="backToGrid" type="button">Terug naar hoofdstukkeuze</button></div>';
   }
   html += "</div>";
   html += '<div class="reader-nav">';
@@ -286,7 +350,7 @@ function bindMain() {
   const back = document.getElementById("backToGrid");
   if (back) {
     back.addEventListener("click", () => {
-      state.view = "bibliotheek";
+      state.view = "boek";
       saveState();
       render();
     });
@@ -315,11 +379,42 @@ function bindMain() {
   document.querySelectorAll("#main [data-book]").forEach((btn) => {
     btn.addEventListener("click", () => {
       state.bookId = btn.dataset.book;
-      state.view = "bibliotheek";
+      state.view = "boek";
       saveState();
       render();
     });
   });
+  document.querySelectorAll("#main [data-scroll-book]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.bookId = btn.dataset.scrollBook;
+      state.current[state.bookId] = parseInt(btn.dataset.scrollChapter, 10);
+      state.last = { bookId: state.bookId, chapter: state.current[state.bookId] };
+      state.view = "rol";
+      saveState();
+      render();
+    });
+  });
+  document.querySelectorAll("#main .format-chip, #main .preset-card").forEach((el) => {
+    el.addEventListener("click", () => {
+      const note = document.getElementById("inscribeNote");
+      if (note) note.hidden = false;
+    });
+  });
+  const browse = document.getElementById("browseFiles");
+  if (browse) {
+    browse.addEventListener("click", () => {
+      const note = document.getElementById("inscribeNote");
+      if (note) note.hidden = false;
+    });
+  }
+  const write = document.getElementById("writeOwn");
+  if (write) {
+    write.addEventListener("click", (e) => {
+      e.preventDefault();
+      const note = document.getElementById("inscribeNote");
+      if (note) note.hidden = false;
+    });
+  }
   const play = document.getElementById("playAudio");
   if (play) {
     play.addEventListener("click", () => {
@@ -385,3 +480,4 @@ document.getElementById("sidebarToggle").addEventListener("click", () => {
 });
 
 render();
+
