@@ -172,6 +172,72 @@ const SCRIPTURE_TEXT = {
   ],
 };
 
+const INSCRIBE_FORMATS = [
+  { id: "pdf", label: "PDF Codex" },
+  { id: "epub", label: "EPUB Boek" },
+  { id: "txt", label: "Platte Tekst TXT" },
+  { id: "usfm", label: "USFM Bijbel" },
+];
+
+const SCRIBE_PRESETS = [
+  { id: "sv", title: "Statenvertaling 1637", tag: "Geautoriseerd" },
+  { id: "lv", title: "Leuvense Bijbel 1548", tag: "Liturgisch" },
+  { id: "lxx", title: "Septuaginta (LXX)", tag: "Koine Griekse" },
+];
+
+const READING_SCROLLS = [
+  {
+    id: "genesis",
+    kicker: "Thora Codex — Rol I",
+    time: "2 uur geleden",
+    title: "Het Boek Genesis (Bereshit)",
+    meta: "Statenvertaling (1637)",
+    quote: "\u201EDe HEERE nu had tot Abram gezegd...\u201D Hoofdstuk 12:4",
+    pct: 38,
+    meta2: "Vervolgd bij Beresjiet 12:1",
+    cta: "Hervat lezen",
+    chapter: 12,
+  },
+  {
+    id: "johannes",
+    kicker: "",
+    time: "Gisteren gelezen — 45 min",
+    title: "Het Evangelie volgens Johannes",
+    meta: "Koine Griekse & Nederlands — Audio Gesynchroniseerd",
+    quote: "Hoofdstuk 3:16 — Nicodemus in de nacht...",
+    pct: 72,
+    meta2: "",
+    cta: "Ontrollen",
+    chapter: 3,
+  },
+  {
+    id: "psalmen",
+    kicker: "",
+    time: "3 dagen geleden gelezen",
+    title: "De Psalmen van David",
+    meta: "Hebreeuws & Liturgische Psalmen",
+    quote: "Psalm 23:1 — De HEERE is mijn Herder...",
+    pct: 15,
+    meta2: "",
+    cta: "Ontrollen",
+    chapter: 23,
+  },
+];
+
+const SCRIBE_STATS = {
+  sub: "Veertiendaagse voltooid",
+  items: [
+    { value: "24", label: "Hoofdstukken Ingeschreven" },
+    { value: "18u", label: "Meditatietijd" },
+    { value: "14", label: "Dagen Waakstreak" },
+  ],
+};
+
+const SCRIBE_MOTTO = {
+  text: "\u201EUw woord is een lamp voor mijn voet en een licht op mijn pad.\u201D",
+  ref: "Psalm 119:105",
+};
+
 const DEFAULT_STATE = {
   candle: true,
   sidebarOpen: true,
@@ -184,3 +250,4 @@ const DEFAULT_STATE = {
   current: { genesis: 12 },
   last: { bookId: "genesis", chapter: 12 },
 };
+
